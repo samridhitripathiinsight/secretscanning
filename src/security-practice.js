@@ -1,4 +1,4 @@
-﻿// Day 4 lab app - intentionally vulnerable route for the CodeQL demo. Do NOT copy.
+
 const express = require("express");
 const { getTaskHistory } = require("./security-practice");
 

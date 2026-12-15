@@ -1,7 +1,7 @@
 # CodeQL CODE SCANNING workflow - runs GitHub's static analysis engine and
 # posts any findings to the Security -> Code scanning alerts tab.
 # Docs: https://docs.github.com/code-security/code-scanning
-name: "CodeQL sec-scan"
+name: "CodeQL"
 
 on:
   push:
@@ -9,11 +9,11 @@ on:
   pull_request:
     branches: [ "main" ]
   schedule:
-    - cron: '30 3 * * 1'  # also re-scan every Monday, even if nobody pushed that week
+    - cron: '30 3 * * 1'   # also re-scan every Monday, even if nobody pushed that week
 
 permissions:
   contents: read
-  security-events: write  # required so CodeQL can upload results to the Security tab
+  security-events: write   # required so CodeQL can upload results to the Security tab
   actions: read
 
 jobs:
@@ -33,4 +33,5 @@ jobs:
         uses: github/codeql-action/autobuild@v3
 
       - name: Perform CodeQL analysis
-        uses: github/codeql-action/analyze@v3 # cut off at bottom edge
+        uses: github/codeql-action/analyze@v3
+        

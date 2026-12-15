@@ -1,11 +1,15 @@
+
 const express = require("express");
+const { getTaskHistory } = require("./security-practice");
+
 const app = express();
 
-app.get("/run", (req, res) => {
-  const userInput = req.query.code;
-
-  // Intentionally vulnerable: user input passed to eval
-  eval(userInput);
-
-  res.send("Executed");
+// Untrusted input (req.query.taskId) flows straight into a shell command - command injection.
+app.get("/tasks/history", (req, res) => {
+  getTaskHistory(req.query.taskId, (err, stdout) => {
+    if (err) return res.status(500).send("error");
+    res.type("text/plain").send(stdout);
+  });
 });
+
+module.exports = app;
